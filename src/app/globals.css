@@ -1,26 +1,68 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Board & surfaces */
+  --board-bg: #1a2332;
+  --surface: #243044;
+  --surface-raised: #2d3a50;
+  --border: #3a4a62;
+
+  /* Tile colors */
+  --tile-bg: #f5f0e8;
+  --tile-face: #1a1a1a;
+  --tile-back: #2d3a50;
+  --tile-back-pattern: #243044;
+  --tile-shadow: rgba(0, 0, 0, 0.4);
+  --tile-selected: #fbbf24;
+
+  /* Suit accent colors */
+  --suit-circles: #dc2626;
+  --suit-bamboo: #16a34a;
+  --suit-characters: #d97706;
+  --suit-winds: #6b7280;
+  --suit-dragons: #7c3aed;
+  --suit-bonus: #f59e0b;
+
+  /* Text */
+  --text-primary: #f1f5f9;
+  --text-secondary: #94a3b8;
+  --text-muted: #64748b;
+
+  /* Accents */
+  --accent: #3b82f6;
+  --accent-hover: #2563eb;
+  --danger: #ef4444;
+  --success: #22c55e;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+.light {
+  --board-bg: #e8f0e0;
+  --surface: #d4e3c8;
+  --surface-raised: #c5d9b5;
+  --border: #a8c490;
+  --tile-bg: #fffef5;
+  --tile-face: #1a1a1a;
+  --tile-back: #7ba05b;
+  --tile-back-pattern: #6a8f4e;
+  --text-primary: #1e293b;
+  --text-secondary: #475569;
+  --text-muted: #94a3b8;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  box-sizing: border-box;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--board-bg);
+  color: var(--text-primary);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  min-height: 100vh;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
 }
