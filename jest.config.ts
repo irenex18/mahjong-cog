@@ -15,7 +15,7 @@ const config: Config = {
       testMatch: ['<rootDir>/tests/components/**/*.test.tsx'],
       transform: { '^.+\\.tsx?$': ['ts-jest', { tsconfig: '<rootDir>/tsconfig.test.json' }] },
       moduleNameMapper: { '^@/(.*)$': '<rootDir>/src/$1' },
-      setupFilesAfterFramework: ['@testing-library/jest-dom'],
+      setupFilesAfterEnv: ['@testing-library/jest-dom'],
     },
   ],
 };
