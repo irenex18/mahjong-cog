@@ -185,7 +185,7 @@ export function shantenForHand(hand: Hand): number {
   if (tiles.length + meldCount * 3 === 14 || tiles.length + meldCount * 3 === 13) {
     // Calculate shanten treating melds as complete
     const regularWithMelds = regularShantenWithMelds(tiles, meldCount);
-    const sp = tiles.length === 14 - meldCount * 3 + meldCount === 0 ? sevenPairsShanten([...tiles]) : 99;
+    const sp = meldCount === 0 ? sevenPairsShanten([...tiles]) : 99;
     return Math.min(regularWithMelds, sp === 99 ? 99 : sp);
   }
 

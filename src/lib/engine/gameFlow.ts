@@ -45,7 +45,7 @@ export interface ClaimWindow {
   discard: Tile;
   discardedBy: SeatPosition;
   availableClaims: ClaimOption[];
-  pendingSkips: Set<SeatPosition>;
+  pendingSkips: SeatPosition[];
 }
 
 export function nextSeat(seat: SeatPosition): SeatPosition {
@@ -80,7 +80,7 @@ export function buildClaimWindow(
     discard,
     discardedBy,
     availableClaims: claims,
-    pendingSkips: new Set(),
+    pendingSkips: [],
   };
 }
 
@@ -88,7 +88,7 @@ export function buildClaimWindow(
 export function allSkipped(window: ClaimWindow, discardedBy: SeatPosition): boolean {
   for (const seat of SEAT_ORDER) {
     if (seat === discardedBy) continue;
-    if (!window.pendingSkips.has(seat)) return false;
+    if (!window.pendingSkips.includes(seat)) return false;
   }
   return true;
 }
@@ -113,6 +113,6 @@ export function highestPriorityClaim(
   return best ? { seat: best.seat, type: best.type } : null;
 }
 
-export function isExhaustiveDraw(state: GameState): boolean {
+export function isExhaustiveDraw(state: { wall: Tile[] }): boolean {
   return state.wall.length === 0;
 }

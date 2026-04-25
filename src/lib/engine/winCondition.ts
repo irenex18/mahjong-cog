@@ -102,7 +102,7 @@ const THIRTEEN_ORPHAN_IDS = new Set([
 function checkThirteenOrphans(tiles: Tile[]): HandDecomposition | null {
   if (tiles.length !== 14) return null;
   const ids = tiles.map(t => t.id);
-  const unique = new Set(ids);
+  const unique = new Set<string>(ids);
   if (unique.size !== 13) return null;
   for (const id of THIRTEEN_ORPHAN_IDS) {
     if (!unique.has(id)) return null;
